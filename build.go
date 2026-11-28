@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 01. 02. 2021 by Benjamin Walkenhorst
 // (c) 2021 Benjamin Walkenhorst
-// Time-stamp: <2026-11-25 10:21:56 krylon>
+// Time-stamp: <2026-11-28 20:11:01 krylon>
 
 //go:build ignore
 // +build ignore
@@ -62,25 +62,18 @@ var candidates = map[string][]string{
 	"generate": []string{
 		"logdomain",
 		"common",
-		"mandelbrot",
 	},
 	"vet": []string{
 		"common",
 		"logdomain",
-		"mandelbrot",
-		"render",
 	},
 	"lint": []string{
 		"common",
 		"logdomain",
-		"mandelbrot",
-		"render",
 	},
 	"nilaway": []string{
 		"common",
 		"logdomain",
-		"mandelbrot",
-		"render",
 	},
 	"test": []string{},
 }
