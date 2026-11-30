@@ -1,5 +1,5 @@
 # -*- mode: org; fill-column: 78; -*-
-# Time-stamp: <2026-11-27 13:08:37 krylon>
+# Time-stamp: <2026-11-30 09:27:49 krylon>
 #
 #+TAGS: internals(i) ui(u) bug(b) feature(f)
 #+TAGS: database(d) design(e), meditation(m)
@@ -15,14 +15,14 @@
   :END:
 ** Clocktable
    #+BEGIN: clocktable :scope file :maxlevel 255 :emphasize t
-   #+CAPTION: Clock summary at [2026-11-27 Fr 13:08]
+   #+CAPTION: Clock summary at [2026-11-30 Mo 09:27]
    | Headline                          | Time   |        |      |
    |-----------------------------------+--------+--------+------|
-   | *Total time*                      | *7:23* |        |      |
+   | *Total time*                      | *9:55* |        |      |
    |-----------------------------------+--------+--------+------|
-   | *Buddhabrot [0/0]*                | *7:23* |        |      |
-   | \_  /Components [0/1]/            |        | /7:23/ |      |
-   | \_    Phase 1 - Render Mandelbrot |        |        | 7:23 |
+   | *Buddhabrot [0/0]*                | *9:55* |        |      |
+   | \_  /Components [0/1]/            |        | /9:55/ |      |
+   | \_    Phase 1 - Render Mandelbrot |        |        | 9:55 |
    #+END:
 ** Journal
 *** Dienstag, 24. 11. 2026
@@ -34,11 +34,16 @@
    :END:
 *** TODO Phase 1 - Render Mandelbrot
     :LOGBOOK:
+    CLOCK: [2026-11-30 Mo 07:21]--[2026-11-30 Mo 09:27] =>  2:06
+    CLOCK: [2026-11-28 Sa 20:18]--[2026-11-28 Sa 20:44] =>  0:26
     CLOCK: [2026-11-27 Fr 11:30]--[2026-11-27 Fr 13:08] =>  1:38
     CLOCK: [2026-11-26 Do 14:29]--[2026-11-26 Do 16:24] =>  1:55
     CLOCK: [2026-11-25 Mi 10:13]--[2026-11-25 Mi 11:15] =>  1:02
     CLOCK: [2026-11-24 Di 12:08]--[2026-11-24 Di 14:56] =>  2:48
     :END:
+    I want to try to separate as well as possible the general mechanics of the
+    rendering process from the specific mathematical computations, in the
+    spirit of code reuse.
 ** Bugs [0/0]
    :PROPERTIES:
    :COOKIE_DATA: todo recursive
