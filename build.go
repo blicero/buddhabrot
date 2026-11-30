@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 01. 02. 2021 by Benjamin Walkenhorst
 // (c) 2021 Benjamin Walkenhorst
-// Time-stamp: <2026-11-28 20:11:01 krylon>
+// Time-stamp: <2026-11-30 13:19:22 krylon>
 
 //go:build ignore
 // +build ignore
@@ -59,23 +59,30 @@ var orderedSteps = []string{
 }
 
 var candidates = map[string][]string{
-	"generate": []string{
+	"generate": {
 		"logdomain",
 		"common",
+		"render/rendermode",
 	},
-	"vet": []string{
+	"vet": {
 		"common",
 		"logdomain",
+		"render",
+		"render/rendermode",
 	},
-	"lint": []string{
+	"lint": {
 		"common",
 		"logdomain",
+		"render",
+		"render/rendermode",
 	},
-	"nilaway": []string{
+	"nilaway": {
 		"common",
 		"logdomain",
+		"render",
+		"render/rendermode",
 	},
-	"test": []string{},
+	"test": {},
 }
 
 // During the clean step, all files and folders that match any of these
@@ -295,6 +302,10 @@ func dispatch(op string, workers int) error {
 		runCnt++
 	}
 
+	if len(candidates[op]) == 0 {
+		goto STOP
+	}
+
 LOOP:
 	for {
 		select {
@@ -320,6 +331,7 @@ LOOP:
 		}
 	}
 
+STOP:
 	ticker.Stop()
 	close(pkgq)
 	wg.Wait()
