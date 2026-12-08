@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 30. 11. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-11-30 13:46:42 krylon>
+// Time-stamp: <2026-12-08 21:20:04 krylon>
 
 package render
 
@@ -14,7 +14,7 @@ func calcPtMandelbrot(pt complex64) int {
 		c  = p0
 	)
 
-	for i := 0; i < maxIter; i++ {
+	for i := range maxIter {
 		c = c*c + p0
 		if cmplx.Abs(c) > maxAbs {
 			return i

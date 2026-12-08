@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 24. 11. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-11-30 13:41:43 krylon>
+// Time-stamp: <2026-12-08 22:14:28 krylon>
 
 package main
 
@@ -18,12 +18,12 @@ import (
 )
 
 const (
-	defaultResX = 3000
-	defaultResY = 2000
-	defaultXMin = -2.0
+	defaultResX = 3500
+	defaultResY = 3000
+	defaultXMin = -2.5
 	defaultXMax = 1.0
-	defaultYMin = -0.75
-	defaultYMax = 1.25
+	defaultYMin = -1.25
+	defaultYMax = 1.75
 	defaultPath = "mandelbrot.png"
 	defaultMode = rendermode.Mandelbrot
 )

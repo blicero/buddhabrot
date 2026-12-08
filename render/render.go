@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 28. 11. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-11-30 13:47:50 krylon>
+// Time-stamp: <2026-12-08 21:58:04 krylon>
 
 package render
 
@@ -81,33 +81,33 @@ func (rs *Spec) RenderImage(output string) error {
 	)
 
 	// First, we prepare the color palette.
-	colors[0] = color.RGBA{0, 0, 0, 0}
+	colors[0] = color.RGBA{0, 0, 0, 255}
 
 	for i := 1; i < maxIter; i++ {
 		var r, g, b uint8
 		r = uint8(rand.Intn(256))
 		g = uint8(rand.Intn(256))
 		b = uint8(rand.Intn(256))
-		colors[i] = color.RGBA{r, g, b, 0}
+		colors[i] = color.RGBA{r, g, b, 255}
 	}
 
 	// Next, we generate the image from the raw data:
-	for x := 0; x < rs.Resolution[0]; x++ {
-		for y := 0; y < rs.Resolution[1]; y++ {
-			if x >= len(pic) {
+	for x := range rs.Resolution[0] {
+		for y := range rs.Resolution[1] {
+			if x >= len(pic[y]) {
 				err = fmt.Errorf("x (%d) >= %d",
 					x,
-					len(pic))
+					len(pic[y]))
 				rs.log.Printf("[ERROR] %s\n", err.Error())
 				return err
-			} else if y >= len(pic[x]) {
+			} else if y >= len(pic) {
 				err = fmt.Errorf("y (%d) >= %d",
 					y,
 					len(pic[x]))
 				rs.log.Printf("[ERROR] %s\n", err.Error())
 				return err
 			}
-			img.SetRGBA(x, y, colors[pic[x][y]])
+			img.SetRGBA(x, y, colors[pic[y][x]])
 		}
 	}
 
