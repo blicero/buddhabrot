@@ -1,5 +1,5 @@
 # -*- mode: org; fill-column: 78; -*-
-# Time-stamp: <2026-12-07 09:47:03 krylon>
+# Time-stamp: <2026-12-08 22:31:49 krylon>
 #
 #+TAGS: internals(i) ui(u) bug(b) feature(f)
 #+TAGS: database(d) design(e), meditation(m)
@@ -8,32 +8,34 @@
 #+TODO: MEDITATE(m) PLANNING(p) | SUSPENDED(s)
 #+PRIORITIES: A G D
 
-* Buddhabrot [0/0]
+* Buddhabrot [1/1]
   :PROPERTIES:
   :COOKIE_DATA: todo recursive
   :VISIBILITY: all
   :END:
 ** Clocktable
    #+BEGIN: clocktable :scope file :maxlevel 255 :emphasize t
-   #+CAPTION: Clock summary at [2026-11-30 Mo 09:27]
-   | Headline                          | Time   |        |      |
-   |-----------------------------------+--------+--------+------|
-   | *Total time*                      | *9:55* |        |      |
-   |-----------------------------------+--------+--------+------|
-   | *Buddhabrot [0/0]*                | *9:55* |        |      |
-   | \_  /Components [0/1]/            |        | /9:55/ |      |
-   | \_    Phase 1 - Render Mandelbrot |        |        | 9:55 |
+   #+CAPTION: Clock summary at [2026-12-08 Di 22:29]
+   | Headline                          | Time    |         |       |
+   |-----------------------------------+---------+---------+-------|
+   | *Total time*                      | *12:43* |         |       |
+   |-----------------------------------+---------+---------+-------|
+   | *Buddhabrot [0/0]*                | *12:43* |         |       |
+   | \_  /Components [0/1]/            |         | /12:43/ |       |
+   | \_    Phase 1 - Render Mandelbrot |         |         | 12:43 |
    #+END:
 ** Journal
 *** Dienstag, 24. 11. 2026
     First, I build the scaffolding, so to speak.
-** Components [0/1]
+** Components [1/2]
    :PROPERTIES:
    :COOKIE_DATA: todo recursive
    :VISIBILITY: children
    :END:
-*** TODO Phase 1 - Render Mandelbrot
+*** DONE Phase 1 - Render Mandelbrot
+    CLOSED: [2026-12-08 Di 22:29]
     :LOGBOOK:
+    CLOCK: [2026-12-08 Di 20:10]--[2026-12-08 Di 22:29] =>  2:19
     CLOCK: [2026-11-30 Mo 11:17]--[2026-11-30 Mo 11:46] =>  0:29
     CLOCK: [2026-11-30 Mo 07:21]--[2026-11-30 Mo 09:27] =>  2:06
     CLOCK: [2026-11-28 Sa 20:18]--[2026-11-28 Sa 20:44] =>  0:26
@@ -45,6 +47,8 @@
     I want to try to separate as well as possible the general mechanics of the
     rendering process from the specific mathematical computations, in the
     spirit of code reuse.
+*** TODO Phase 2 - Parallelism
+    Now, I want to spread the work across several CPUs.
 ** Bugs [0/0]
    :PROPERTIES:
    :COOKIE_DATA: todo recursive
