@@ -2,19 +2,33 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 28. 11. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-11-30 08:12:15 krylon>
+// Time-stamp: <2026-11-30 13:47:50 krylon>
 
 package render
 
-import "github.com/blicero/buddhabrot/render/rendermode"
+import (
+	"fmt"
+	"image"
+	"image/color"
+	"image/png"
+	"log"
+	"math/rand"
+	"os"
+
+	"github.com/blicero/buddhabrot/common"
+	"github.com/blicero/buddhabrot/logdomain"
+	"github.com/blicero/buddhabrot/render/rendermode"
+	"github.com/blicero/krylib"
+)
 
 const (
 	maxAbs  = 4.0
 	maxIter = 512
 )
 
-// RenderSpec contains the settings for rendering the Mandelbrot set.
-type RenderSpec struct {
+// Spec contains the settings for rendering the Mandelbrot set.
+type Spec struct {
+	log        *log.Logger
 	Xmin       float32
 	Xmax       float32
 	Ymin       float32
@@ -25,8 +39,10 @@ type RenderSpec struct {
 	Mode       rendermode.Mode
 }
 
-func NewSpec(area [2][2]float32, res [2]int, mode rendermode.Mode) *RenderSpec {
-	var spec = &RenderSpec{
+// NewSpec creates a new image specification.
+func NewSpec(area [2][2]float32, res [2]int, mode rendermode.Mode) (*Spec, error) {
+	var err error
+	var spec = &Spec{
 		Xmin:       area[0][0],
 		Xmax:       area[0][1],
 		Ymin:       area[1][0],
@@ -35,8 +51,75 @@ func NewSpec(area [2][2]float32, res [2]int, mode rendermode.Mode) *RenderSpec {
 		Mode:       mode,
 	}
 
+	if spec.log, err = common.GetLoggerStdout(logdomain.Render); err != nil {
+		return nil, err
+	}
+
 	spec.Xstep = (spec.Xmax - spec.Xmin) / float32(spec.Resolution[0])
 	spec.Ystep = (spec.Ymax - spec.Ymin) / float32(spec.Resolution[1])
 
-	return spec
-} // func NewSpec(area [2][2]float32, res [2]int, mode rendermode.Mode) *RenderSpec
+	return spec, nil
+} // func NewSpec(area [2][2]float32, res [2]int, mode rendermode.Mode) (*RenderSpec, error)
+
+// RenderImage renders the image and saves it to the file at <output>.
+func (rs *Spec) RenderImage(output string) error {
+	var pic [][]int
+
+	switch rs.Mode {
+	case rendermode.Mandelbrot:
+		pic = rs.RenderPicMandelbrot()
+	default:
+		return krylib.ErrNotImplemented
+	}
+
+	var (
+		err    error
+		fh     *os.File
+		rect   = image.Rect(0, 0, rs.Resolution[0], rs.Resolution[1])
+		img    = image.NewRGBA(rect)
+		colors = make([]color.RGBA, maxIter)
+	)
+
+	// First, we prepare the color palette.
+	colors[0] = color.RGBA{0, 0, 0, 0}
+
+	for i := 1; i < maxIter; i++ {
+		var r, g, b uint8
+		r = uint8(rand.Intn(256))
+		g = uint8(rand.Intn(256))
+		b = uint8(rand.Intn(256))
+		colors[i] = color.RGBA{r, g, b, 0}
+	}
+
+	// Next, we generate the image from the raw data:
+	for x := 0; x < rs.Resolution[0]; x++ {
+		for y := 0; y < rs.Resolution[1]; y++ {
+			if x >= len(pic) {
+				err = fmt.Errorf("x (%d) >= %d",
+					x,
+					len(pic))
+				rs.log.Printf("[ERROR] %s\n", err.Error())
+				return err
+			} else if y >= len(pic[x]) {
+				err = fmt.Errorf("y (%d) >= %d",
+					y,
+					len(pic[x]))
+				rs.log.Printf("[ERROR] %s\n", err.Error())
+				return err
+			}
+			img.SetRGBA(x, y, colors[pic[x][y]])
+		}
+	}
+
+	if fh, err = os.Create(output); err != nil {
+		return err
+	}
+
+	defer fh.Close() // nolint: errcheck
+
+	if err = png.Encode(fh, img); err != nil {
+		return err
+	}
+
+	return nil
+} // func (rs *RenderSpec) RenderImage(output string) error
