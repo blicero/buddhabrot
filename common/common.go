@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 01. 02. 2023 by Benjamin Walkenhorst
 // (c) 2023 Benjamin Walkenhorst
-// Time-stamp: <2026-11-24 13:16:14 krylon>
+// Time-stamp: <2026-11-30 13:17:49 krylon>
 
 package common
 
@@ -92,7 +92,7 @@ func InitApp() error {
 	var err error
 
 	if err = os.Mkdir(BaseDir, 0700); err != nil && !os.IsExist(err) {
-		return fmt.Errorf("Error creating BaseDir %s: %s", BaseDir, err.Error())
+		return fmt.Errorf("error creating BaseDir %s: %s", BaseDir, err.Error())
 	}
 
 	LogPath = filepath.Join(BaseDir, fmt.Sprintf("%s.log", strings.ToLower(AppName)))
@@ -144,7 +144,7 @@ func GetLogger(domain logdomain.ID) (*log.Logger, error) { // nolint: interfacer
 	)
 
 	if err = InitApp(); err != nil {
-		return nil, fmt.Errorf("Error initializing application environment: %s", err.Error())
+		return nil, fmt.Errorf("error initializing application environment: %s", err.Error())
 	}
 
 	if logfile, err = os.OpenFile(LogPath, os.O_RDWR|os.O_APPEND|os.O_CREATE, 0600); err != nil {
@@ -180,7 +180,7 @@ func GetLoggerStdout(domain logdomain.ID) (*log.Logger, error) { // nolint: inte
 	var err error
 
 	if err = InitApp(); err != nil {
-		return nil, fmt.Errorf("Error initializing application environment: %s", err.Error())
+		return nil, fmt.Errorf("error initializing application environment: %s", err.Error())
 	}
 
 	var (
