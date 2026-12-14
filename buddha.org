@@ -1,5 +1,5 @@
 # -*- mode: org; fill-column: 78; -*-
-# Time-stamp: <2026-12-08 22:31:49 krylon>
+# Time-stamp: <2026-12-14 13:35:38 krylon>
 #
 #+TAGS: internals(i) ui(u) bug(b) feature(f)
 #+TAGS: database(d) design(e), meditation(m)
@@ -15,14 +15,15 @@
   :END:
 ** Clocktable
    #+BEGIN: clocktable :scope file :maxlevel 255 :emphasize t
-   #+CAPTION: Clock summary at [2026-12-08 Di 22:29]
+   #+CAPTION: Clock summary at [2026-12-14 Mo 13:35]
    | Headline                          | Time    |         |       |
    |-----------------------------------+---------+---------+-------|
-   | *Total time*                      | *12:43* |         |       |
+   | *Total time*                      | *14:56* |         |       |
    |-----------------------------------+---------+---------+-------|
-   | *Buddhabrot [0/0]*                | *12:43* |         |       |
-   | \_  /Components [0/1]/            |         | /12:43/ |       |
+   | *Buddhabrot [1/1]*                | *14:56* |         |       |
+   | \_  /Components [1/2]/            |         | /14:56/ |       |
    | \_    Phase 1 - Render Mandelbrot |         |         | 12:43 |
+   | \_    Phase 2 - Parallelism       |         |         |  2:13 |
    #+END:
 ** Journal
 *** Dienstag, 24. 11. 2026
@@ -48,6 +49,10 @@
     rendering process from the specific mathematical computations, in the
     spirit of code reuse.
 *** TODO Phase 2 - Parallelism
+    :LOGBOOK:
+    CLOCK: [2026-12-14 Mo 12:30]--[2026-12-14 Mo 13:35] =>  1:05
+    CLOCK: [2026-12-14 Mo 10:59]--[2026-12-14 Mo 12:07] =>  1:08
+    :END:
     Now, I want to spread the work across several CPUs.
 ** Bugs [0/0]
    :PROPERTIES:
