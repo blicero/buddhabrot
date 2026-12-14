@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 24. 11. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-12-08 22:14:28 krylon>
+// Time-stamp: <2026-12-14 12:06:02 krylon>
 
 package main
 
@@ -37,10 +37,12 @@ func main() {
 		x0, x1, y0, y1 float64
 		resX, resY     int
 		path, mode     string
+		workerCnt      int
 	)
 
 	flag.IntVar(&resX, "resx", defaultResX, "X resolution of the image")
 	flag.IntVar(&resY, "resy", defaultResY, "Y resolution of the image")
+	flag.IntVar(&workerCnt, "workers", 0, "Number of workers for parallel rendering")
 	flag.Float64Var(&x0, "xmin", defaultXMin, "Left margin")
 	flag.Float64Var(&x1, "xmax", defaultXMax, "Right margin")
 	flag.Float64Var(&y0, "ymin", defaultYMin, "Lower margin")
@@ -84,7 +86,11 @@ func main() {
 			"Failed to create Spec: %s\n",
 			err.Error())
 		os.Exit(1)
-	} else if err = spec.RenderImage(path); err != nil {
+	}
+
+	spec.ParCnt = workerCnt
+
+	if err = spec.RenderImage(path); err != nil {
 		fmt.Fprintf(
 			os.Stderr,
 			"Failed to render %s to %s: %s\n",

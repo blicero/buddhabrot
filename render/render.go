@@ -2,7 +2,7 @@
 // -*- mode: go; coding: utf-8; -*-
 // Created on 28. 11. 2026 by Benjamin Walkenhorst
 // (c) 2026 Benjamin Walkenhorst
-// Time-stamp: <2026-12-08 21:58:04 krylon>
+// Time-stamp: <2026-12-14 12:44:58 krylon>
 
 package render
 
@@ -36,6 +36,7 @@ type Spec struct {
 	Xstep      float32
 	Ystep      float32
 	Resolution [2]int
+	ParCnt     int
 	Mode       rendermode.Mode
 }
 
@@ -67,7 +68,11 @@ func (rs *Spec) RenderImage(output string) error {
 
 	switch rs.Mode {
 	case rendermode.Mandelbrot:
-		pic = rs.RenderPicMandelbrot()
+		if rs.ParCnt > 0 {
+			pic = rs.RenderPicMandelbrotParallel()
+		} else {
+			pic = rs.RenderPicMandelbrot()
+		}
 	default:
 		return krylib.ErrNotImplemented
 	}
@@ -99,15 +104,16 @@ func (rs *Spec) RenderImage(output string) error {
 					x,
 					len(pic[y]))
 				rs.log.Printf("[ERROR] %s\n", err.Error())
-				return err
+				// return err
 			} else if y >= len(pic) {
 				err = fmt.Errorf("y (%d) >= %d",
 					y,
 					len(pic[x]))
 				rs.log.Printf("[ERROR] %s\n", err.Error())
-				return err
+				// return err
+			} else {
+				img.SetRGBA(x, y, colors[pic[y][x]])
 			}
-			img.SetRGBA(x, y, colors[pic[y][x]])
 		}
 	}
 
